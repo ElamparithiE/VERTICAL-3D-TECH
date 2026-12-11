@@ -37,7 +37,7 @@ export async function generateProductionSummaryPdf(
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(15);
-  doc.text('CANOPY STUDIO PRO — PRODUCTION SPECIFICATION', margin, 12);
+  doc.text('ELAMPARITHI — PRODUCTION SPECIFICATION', margin, 12);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(241, 178, 65);
@@ -189,6 +189,32 @@ export async function generateProductionSummaryPdf(
     align: 'right',
   });
 
+  // Shopify Order & Attachment Reference Block
+  y += 10;
+  const shopifySku = `CANOPY-${config.size.replace('.', '').toUpperCase()}-${config.setupType === 'canopy-frame' ? 'FRM' : 'TOP'}`;
+  const designRef = `DES-${config.id}-${config.branding.style.toUpperCase()}`;
+  const pdfFileName = `ELAMPARITHI-Production-${config.id}-${config.size}.pdf`;
+
+  doc.setFillColor(248, 250, 252);
+  doc.setDrawColor(203, 213, 225);
+  doc.rect(margin, y, contentW, 20, 'FD');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.5);
+  doc.setTextColor(15, 23, 42);
+  doc.text('SHOPIFY ORDER & LINE-ITEM ATTACHMENT METADATA', margin + 4, y + 6);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8);
+  doc.text(
+    `SKU: ${shopifySku}   |   Design Ref: ${designRef}   |   Config ID: ${config.id}`,
+    margin + 4,
+    y + 12,
+  );
+  doc.text(
+    `Attachment File: ${pdfFileName}   |   Status: Structured for Shopify Order Attachment / Metafield`,
+    margin + 4,
+    y + 17,
+  );
+
   // Page 2: Multi-Angle 3D Previews + Customized Surface Element Coordinates
   doc.addPage();
   y = 14;
@@ -269,7 +295,7 @@ export async function generateProductionSummaryPdf(
     }
   }
 
-  const fileName = `Canopy-Production-${config.id}-${config.size}.pdf`;
+  const fileName = `ELAMPARITHI-Production-${config.id}-${config.size}.pdf`;
   doc.save(fileName);
   return { fileName, heroPreviewDataUrl: views?.hero3d };
 }

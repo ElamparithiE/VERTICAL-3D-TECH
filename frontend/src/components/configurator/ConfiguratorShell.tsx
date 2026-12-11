@@ -85,11 +85,11 @@ export function ConfiguratorShell({
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-sm font-black text-amber-400">
-              C3D
+              E3D
             </div>
             <div>
               <h1 className="font-display text-sm font-extrabold tracking-tight text-slate-900 sm:text-base">
-                Canopy Studio 3D Configurator
+                ELAMPARITHI · 3D Canopy Configurator
               </h1>
               <p className="hidden text-[11px] text-slate-500 sm:block">
                 Design Your Custom Canopy Tent in 3D · Real-time 2D & GLB Sync

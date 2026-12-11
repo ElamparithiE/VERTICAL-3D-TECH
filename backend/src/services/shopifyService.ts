@@ -13,11 +13,18 @@ import { persistenceStore } from '../models/persistenceStore';
 import { pricingService } from './pricingService';
 
 /**
- * Modular Shopify integration layer.
- * Currently runs in MOCK mode for assessment evaluation; structured to be swapped
- * with Shopify Storefront API / Cart Permalink mutations without changing callers.
+ * Swappable Shopify integration contract.
+ * Replace `ShopifyService` with a live Shopify Storefront GraphQL + Admin Order
+ * Attachment adapter without changing routes, controllers, or frontend callers.
  */
-export class ShopifyService {
+export interface ShopifyIntegrationProvider {
+  addToCart(payload: ShopifyCartAddRequest): Promise<ShopifyCartResponse>;
+  getCart(): Promise<ShopifyCartResponse>;
+  removeCartItem(lineItemId: string): Promise<ShopifyCartResponse>;
+  checkout(payload: ShopifyCheckoutRequest): Promise<ShopifyCheckoutResponse>;
+}
+
+export class ShopifyService implements ShopifyIntegrationProvider {
   private readonly cartId = 'gid://shopify/Cart/mock-canopy-session-01';
 
   async addToCart(payload: ShopifyCartAddRequest): Promise<ShopifyCartResponse> {
@@ -62,6 +69,10 @@ export class ShopifyService {
     const properties: ShopifyLineItemProperty[] = [
       { name: '_configuration_id', value: payload.configurationId },
       { name: '_design_reference', value: payload.designReference },
+      {
+        name: '_production_pdf_filename',
+        value: `ELAMPARITHI-Production-${payload.configurationId}-${config.size}.pdf`,
+      },
       { name: 'Size', value: config.size },
       { name: 'Setup', value: config.setupType === 'canopy-frame' ? 'Canopy + Frame' : 'Canopy Only' },
       {

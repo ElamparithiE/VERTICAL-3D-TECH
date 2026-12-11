@@ -316,7 +316,7 @@ export function StepQuote({ onAddToCartSuccess, onQuoteSubmitted }: StepQuotePro
                 type="text"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                placeholder="Jordan Lee"
+                placeholder="ELAMPARITHI"
                 className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-slate-900 focus:outline-none"
               />
               {formErrors.customerName && (
@@ -333,7 +333,7 @@ export function StepQuote({ onAddToCartSuccess, onQuoteSubmitted }: StepQuotePro
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="jordan@company.com"
+                placeholder="elamparithi@company.com"
                 className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-slate-900 focus:outline-none"
               />
               {formErrors.email && (
@@ -364,7 +364,7 @@ export function StepQuote({ onAddToCartSuccess, onQuoteSubmitted }: StepQuotePro
                 type="text"
                 value={organization}
                 onChange={(e) => setOrganization(e.target.value)}
-                placeholder="Summit Athletics"
+                placeholder="ELAMPARITHI Studio"
                 className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-slate-900 focus:outline-none"
               />
             </div>

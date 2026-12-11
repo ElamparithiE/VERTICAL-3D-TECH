@@ -33,7 +33,7 @@ export function createDefaultConfiguration(): ConfigurationData {
   const now = new Date().toISOString();
   const primary = '#F1B241';
   const secondary = '#FFFFFF';
-  const text = 'YOUR BRAND';
+  const text = 'ELAMPARITHI';
   const surfaces = buildPresetSurfaces({
     style: 'classic',
     variant: 'A',

@@ -76,7 +76,7 @@ describe('Canopy Configurator Backend API', () => {
       },
       quantity: 1,
       colors: { primary: '#F1B241', secondary: '#FFFFFF' },
-      branding: { style: 'classic', variant: 'A', text: 'ACME RACING', logo: null, customNotes: '' },
+      branding: { style: 'classic', variant: 'A', text: 'ELAMPARITHI', logo: null, customNotes: '' },
       surfaces: {
         roof: [],
         front: [],
@@ -114,7 +114,7 @@ describe('Canopy Configurator Backend API', () => {
       currency: 'USD',
       configurationId: 'CFG-TEST01',
       configuration: config,
-      designReference: 'REF-ACME-8X8',
+      designReference: 'REF-ELAMPARITHI-8X8',
     });
     expect(addRes.status).toBe(201);
     expect(addRes.body.mode).toBe('mock');
@@ -123,7 +123,7 @@ describe('Canopy Configurator Backend API', () => {
 
     const checkoutRes = await request(app)
       .post('/api/shopify/checkout')
-      .send({ customerEmail: 'buyer@example.com' });
+      .send({ customerEmail: 'elamparithi@example.com' });
     expect(checkoutRes.status).toBe(201);
     expect(checkoutRes.body.mode).toBe('mock');
     expect(checkoutRes.body.orderNumber).toMatch(/^MOCK-/);
@@ -140,10 +140,10 @@ describe('Canopy Configurator Backend API', () => {
 
     const goodQuote = await request(app).post('/api/quotes').send({
       configurationId: 'CFG-TEST01',
-      customerName: 'Jordan Lee',
-      email: 'jordan@example.com',
+      customerName: 'ELAMPARITHI',
+      email: 'elamparithi@example.com',
       phone: '555-0199',
-      organization: 'Summit Athletics',
+      organization: 'ELAMPARITHI Studio',
       configuration: { size: '10x10', pricing: { total: 999 } },
     });
     expect(goodQuote.status).toBe(201);

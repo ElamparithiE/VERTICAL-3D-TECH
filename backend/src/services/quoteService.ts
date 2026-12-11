@@ -3,10 +3,18 @@ import { QuoteSubmissionRequest, QuoteSubmissionResponse } from '@configurator/s
 import { persistenceStore } from '../models/persistenceStore';
 
 /**
- * Mock CRM / Quote service. Replace persistenceStore.saveQuote with HubSpot,
- * Salesforce, or webhook integration in production.
+ * Swappable CRM integration contract.
+ * Implement this interface for HubSpot, Salesforce, or webhook CRM pipelines
+ * and bind it in `quoteService` via environment config (`CRM_MODE`).
  */
-export class QuoteService {
+export interface CrmQuoteProvider {
+  submitQuote(payload: QuoteSubmissionRequest): Promise<QuoteSubmissionResponse>;
+}
+
+/**
+ * Mock CRM / Quote provider storing requests in the swappable PersistenceStore.
+ */
+export class QuoteService implements CrmQuoteProvider {
   async submitQuote(payload: QuoteSubmissionRequest): Promise<QuoteSubmissionResponse> {
     const quoteId = `QT-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
     const submittedAt = new Date().toISOString();

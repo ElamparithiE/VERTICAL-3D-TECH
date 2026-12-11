@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { CheckCircle2, CreditCard, Loader2, ShoppingBag, Trash2, X } from 'lucide-react';
+import { CheckCircle2, CreditCard, FileDown, Loader2, ShoppingBag, Trash2, X } from 'lucide-react';
 import { ShopifyCheckoutResponse } from '@configurator/shared';
 import { useConfiguratorStore } from '../../store/useConfiguratorStore';
 import { shopifyApi } from '../../services/shopify/shopifyApi';
+import { generateProductionSummaryPdf } from '../../services/pdf/productionPdfGenerator';
 import { formatCurrency } from '../../utils/colorUtils';
 
 export function CartDrawerModal() {
@@ -146,6 +147,14 @@ export function CartDrawerModal() {
                       </div>
                     ))}
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => void generateProductionSummaryPdf(item.configurationSnapshot)}
+                    className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100"
+                  >
+                    <FileDown className="h-3.5 w-3.5" />
+                    Download Order Production PDF
+                  </button>
                 </div>
               ))}
             </div>

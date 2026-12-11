@@ -6,7 +6,16 @@ import {
 } from '@configurator/shared';
 import { PRICING_CATALOG } from '../config/pricingRules';
 
-export class PricingService {
+/**
+ * Contract for any dynamic pricing engine (local rules, ERP, or Shopify price lists).
+ * Swap `MockPricingService` with a live HTTP/ERP adapter without touching controllers or UI.
+ */
+export interface PricingProvider {
+  getBaseCatalog(): BasePricingCatalogResponse;
+  calculate(req: PricingRequest): PricingResult;
+}
+
+export class PricingService implements PricingProvider {
   getBaseCatalog(): BasePricingCatalogResponse {
     return PRICING_CATALOG;
   }
