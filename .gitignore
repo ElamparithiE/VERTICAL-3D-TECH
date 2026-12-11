@@ -3,6 +3,7 @@ dist/
 build/
 .env
 .env.local
+.vercel/
 *.log
 coverage/
 .DS_Store
@@ -10,3 +11,5 @@ Thumbs.db
 tent-models/
 frontend/public/models/*.glb
 !frontend/public/models/.gitkeep
+
+.vercel
