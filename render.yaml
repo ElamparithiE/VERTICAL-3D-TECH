@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: elamparithi-canopy-3d-configurator
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start --workspace=backend
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_FRONTEND
+        value: "true"
+      - key: SHOPIFY_MODE
+        value: mock
+      - key: CRM_MODE
+        value: mock
